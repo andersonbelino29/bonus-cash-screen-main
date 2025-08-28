@@ -1,16 +1,14 @@
-import React from 'react';
-import { 
-  Home, 
-  Users, 
-  Gift, 
-  Target, 
-  BarChart3, 
-  FileText, 
-  Settings, 
+import { cn } from "@/lib/utils";
+import {
+  BarChart3,
+  FileText,
+  Gift,
   HelpCircle,
-  Percent
-} from 'lucide-react';
-import { cn } from '@/lib/utils';
+  Home,
+  Settings,
+  Target,
+  Users,
+} from "lucide-react";
 
 interface SidebarProps {
   activeItem: string;
@@ -18,15 +16,15 @@ interface SidebarProps {
 }
 
 const menuItems = [
-  { id: 'home', label: 'Home', icon: Home },
-  { id: 'segmentacao', label: 'Segmentação', icon: Users },
-  { id: 'recomendacao', label: 'Recomendação', icon: Gift },
-  { id: 'ativacao', label: 'Ativação', icon: Target },
-  { id: 'cashback', label: 'Cashback', icon: Percent },
-  { id: 'reports', label: 'Reports', icon: FileText },
-  { id: 'tarifacao', label: 'Tarifação', icon: BarChart3 },
-  { id: 'configuracoes', label: 'Configurações', icon: Settings },
-  { id: 'portal', label: 'Portal de Suporte', icon: HelpCircle },
+  { id: "home", label: "Home", icon: Home },
+  { id: "segmentacao", label: "Segmentação", icon: Users },
+  { id: "recomendacao", label: "Recomendação", icon: Gift },
+  { id: "ativacao", label: "Ativação", icon: Target },
+  { id: "cashback-admin", label: "Cashback Admin", icon: Settings },
+  { id: "reports", label: "Reports", icon: FileText },
+  { id: "tarifacao", label: "Tarifação", icon: BarChart3 },
+  { id: "configuracoes", label: "Configurações", icon: Settings },
+  { id: "portal", label: "Portal de Suporte", icon: HelpCircle },
 ];
 
 export function Sidebar({ activeItem, onItemClick }: SidebarProps) {
@@ -51,15 +49,15 @@ export function Sidebar({ activeItem, onItemClick }: SidebarProps) {
           {menuItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeItem === item.id;
-            
+
             return (
               <li key={item.id}>
                 <button
                   onClick={() => onItemClick(item.id)}
                   className={cn(
                     "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 text-left",
-                    isActive 
-                      ? "bg-primary text-primary-foreground shadow-hover" 
+                    isActive
+                      ? "bg-primary text-primary-foreground shadow-hover"
                       : "text-muted-foreground hover:bg-white/5 hover:text-white"
                   )}
                 >
